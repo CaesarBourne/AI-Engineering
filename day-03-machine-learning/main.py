@@ -24,3 +24,53 @@ X, y = make_classification(
 
 print(X.shape)
 print(y.shape)
+
+df = pd.DataFrame(X, 
+                  columns=[
+                      "amount",
+                      "transaction_velocity",
+                      "failed_attempts",
+                      "account_age",
+                      "distance",
+                      "night_activity"
+                  ]
+)
+
+df["fraud"] = y
+
+print("\n head")
+print(df.head())
+print("\n value counts")
+
+print(df["fraud"].value_counts())
+#seprate features an labels
+
+X= df.drop(columns=["fraud"])
+y= df["fraud"]
+
+# Split the data set
+
+X_train, X_test, y_train, y_test = train_test_split(
+      X,
+      y,
+      test_size=0.2,
+      random_state=42,
+      stratify=y
+  )
+
+model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("classifier", LogisticRegression(max_iter=1000))
+])
+
+model.fit(X_train, y_train)
+print("\n x test data")
+print(X_test)
+#make predictions
+print("\n predictions")
+
+predictions =  model.predict(X_test)
+
+print(predictions[:20])
+
+print("\n predictions")
