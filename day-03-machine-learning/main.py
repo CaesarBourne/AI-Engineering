@@ -73,4 +73,14 @@ predictions =  model.predict(X_test)
 
 print(predictions[:20])
 
-print("\n predictions")
+print("\n probability predicitons")
+probabilities = model.predict_proba(X_test)
+print(probabilities[:5])
+
+print("Accuracy : ", accuracy_score(y_test, predictions))
+
+print("\n Confusion matrix: ")
+print(confusion_matrix(y_test, predictions))
+
+print("\n Classification Report: ")
+print(classification_report(y_test, predictions))
