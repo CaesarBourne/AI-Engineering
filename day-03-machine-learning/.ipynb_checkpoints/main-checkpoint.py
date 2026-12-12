@@ -6,6 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
+from sklearn.cluster import KMeans
 
 from sklearn.metrics import (
     classification_report,
@@ -84,3 +85,24 @@ print(confusion_matrix(y_test, predictions))
 
 print("\n Classification Report: ")
 print(classification_report(y_test, predictions))
+
+# discover groups
+
+customers =  np.array([
+    [1000, 2],
+    [1200, 3],
+    [1500, 2],
+    [50000, 20],
+    [55000, 18],
+    [60000, 22]
+])
+
+kmeans  = KMeans(n_clusters=2,
+                random_state=42,
+                n_init="auto"
+                )
+
+clusters = kmeans.fit_predict(customers)
+
+print("\n Clusters: ")
+print(clusters)
