@@ -36,3 +36,53 @@ X_train_tensor = torch.tensor(
     X_train,
     dtype=torch.flat32
 )
+y_train_sensor =  torch.tensor(
+    y_train,
+    dtype=torch.float32
+).reshape(-1,1)
+
+X_test_tensor = torch.tensor(
+    X_test,
+    dtype=torch.float32
+)
+y_test_tensor  =  torch.tensor(
+    y_test,
+    dtype=torch.float32
+).reshape(-1,1)
+
+#create batches
+dataset = TensorDataset(
+    X_train_tensor,
+    y_train_sensor
+)
+
+train_loader = Dataloader(
+    dataset,
+    batch_size=64,
+    shuffle=True
+)
+
+# Build the neural network
+
+class FraudDetectionModel(nn.Module):
+
+    def __init__(self)
+        super().__init__()
+        self.network = nn.Sequential(
+             nn.Linear(6, 32),
+             nn.ReLU(),
+    
+             nn.Linear(32,10),
+             nn.ReLU(),
+    
+             nn.Linear(16, 1)
+        )
+
+    def forward(self, x):
+        return self.network(x)
+
+
+# configure loss and optimizer
+model = FraudDetectionModel()
+
+num_positive = ()
