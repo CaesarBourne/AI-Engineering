@@ -9,7 +9,10 @@ response =  generator(
     "Artificial Intelligence in telecommunication",
     max_new_tokens=50,
     do_sample=True,
-    temperature=0.7
+    temperature=0.7,
+    top_k=50,
+    top_p=0.9,
+    repetition_penalty=1.2
 )
 
 print(response[0]["generated_text"])
