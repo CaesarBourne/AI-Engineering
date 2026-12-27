@@ -1,5 +1,6 @@
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
 
 #! load embedding model
 model =  SentenceTransformer("all-MiniLM-L6-v2")
@@ -27,4 +28,42 @@ documents = [
     "Redis is commonly used for caching and rate limiting."
 ]
 
-#
+# 3 Convert document into embeddings 
+document_embeddings =  model.encode(documents)
+
+print("Embedding shape is her : ", document_embeddings.shape)
+
+# 4 search and compar to dicument embeddings
+
+def semantic_search(query : str, top_k : int = 3):
+
+     # conver query to embedding
+
+    query_embedding = model.encode([query])
+
+    #compare query with document embedding
+    similarities = cosine_similarity(query_embedding, document_embeddings)[0]
+
+    print("Similarities", similarities)
+
+    # get indices of highest similarity score and change to descending from ascending, to get top 
+    ranked_indices = np.argsort(similarities)[::-1]
+
+    # loop to rturn top matching
+    for index in ranked_indices[:top_k]:
+
+        print(f"\n Similarity: {similarities[index]:.4f} ")
+        print(f"Docuemnts : {documents[index]}")
+
+
+if __name__ == "__main__":
+
+    while True:
+        query = input("\n Ask a Fintech related question or exit ")
+
+        if query.lower() == "exit":
+            break
+            
+        semantic_search(query)
+
+    
