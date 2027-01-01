@@ -7,14 +7,14 @@ client  =  chromadb.PersistentClient(
 )
 
 # load embedding model 
-model  =  SentetnceTransformers("all-MiiniLM-L6-V2")
+model  =  SentenceTransformer("all-MiniLM-L6-v2")
 
 collection = client.get_or_create_collection(
-    collection=fintech_knowledged_v1,
+    name="fintech_knowledge_v1",
     metadata={"hnsw.space": "cosine"}
 )
 
-#docuemnts to be added to chroma db
+# documents to be added to chroma db
 documents = [
     {
         "id": "DOC001",
@@ -60,10 +60,39 @@ documents = [
 
 textlist =  [ doc["text"] for doc in documents]
 
-model.encode(textlist, normalize_embeddings=True)
+embeddings = model.encode(textlist, normalize_embeddings=True)
 
 collection.upsert(
     ids=[doc["id"] for doc in documents],
-    textlist,
-    metadata=[ { "category" :  doc["category"]} for doc in documents]
+    documents=textlist,
+    embeddings=embeddings.tolist(),
+    metadatas=[ { "category" :  doc["category"]} for doc in documents]
 )
+
+print("Number of documents stored : ", collection.count())
+
+def semantic_search(query : str, top_k : int = 3 ):
+
+    query_embedding = model.encode([query], normalize_embeddings=True)
+
+    results = collection.query(query_embeddings=query_embedding.tolist(), n_results=top_k)
+
+    for i in range(len(results["ids"][0])):
+        print("\n Document ID: ", results["ids"][0][i])
+        print(" Document : ",results["documents"][0][i])
+        print(" Metadata : ",results["metadatas"][0][i])
+        print(" Distance : ",results["distances"][0][i])
+
+
+def main():
+
+    while True:
+        query = input("\nAsk a fintech related question: ")
+        
+        if query.lower() == "exit":
+            break
+            
+        semantic_search(query)
+
+if __name__ == "__main__":
+    main()
