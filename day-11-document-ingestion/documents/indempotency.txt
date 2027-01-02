@@ -1,0 +1,8 @@
+Idempotency prevents duplicate payment processing.
+
+When a client retries a payment request, an idempotency
+key allows the platform to recognise the request as
+belonging to an existing logical transaction.
+
+The platform can return the original transaction result
+instead of processing the payment again.

@@ -1,0 +1,10 @@
+Mobile money transactions allow customers to transfer
+funds between wallets.
+
+A payment begins when the sender initiates a transfer.
+
+The platform validates the sender's account and checks
+the available wallet balance.
+
+After successful validation, the payment is processed
+and the recipient receives the funds.
